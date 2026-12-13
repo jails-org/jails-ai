@@ -71,6 +71,150 @@ Never interpolate untrusted content as markup, an event handler, or code.
 For shared or persisted data, follow [Jails store conventions](jails-store.md)
 and its event-to-template example.
 
+## Connect internal modules in the controller
+
+Use the [capability boundaries](ui-clean-architecture.md#organize-interactive-behavior-by-capability)
+to decide which operations belong in internal modules. In the Jails controller,
+declare only required values and instance references above `main`. In the
+`main` callback, register events first, initialize and connect modules, and
+register cleanup. Keep named callbacks and arrow-function helpers below
+`main`. When initialization needs local declarations or branching, call a
+named helper from `main`.
+
+### Example: rehearsal controls
+
+The rehearsal screen composes a controls section alongside its other sections.
+The controls share one Jails host, controller, and template. Place these four
+files together in the owning `components/rehearsal-controls/` directory.
+Both modules report results through named callbacks. Starting a mode replaces
+its previous run, and cancelling either mode stops its pending work.
+
+```js
+// rehearsal-stopwatch.js
+export const createStopwatch = (reportSeconds) => {
+  let interval
+
+  const start = () => {
+    cancel()
+    const startedAt = performance.now()
+    interval = setInterval(() => {
+      reportSeconds(Math.floor((performance.now() - startedAt) / 1000))
+    }, 1000)
+  }
+
+  const cancel = () => {
+    clearInterval(interval)
+  }
+
+  return { start, cancel }
+}
+
+// rehearsal-cue.js
+export const createCue = (reportReady) => {
+  let timeout
+
+  const start = () => {
+    cancel()
+    timeout = setTimeout(reportReady, 3000)
+  }
+
+  const cancel = () => {
+    clearTimeout(timeout)
+  }
+
+  return { start, cancel }
+}
+```
+
+```js
+// index.js
+import { createStopwatch } from './rehearsal-stopwatch'
+import { createCue } from './rehearsal-cue'
+
+export default function rehearsalControls({ main, on, state, unmount }) {
+
+  let stopwatch
+  let cue
+
+  main(() => {
+    on('click', '[data-stopwatch]', startStopwatch)
+    on('click', '[data-cue]', startCue)
+    on('click', '[data-close]', closeControls)
+    stopwatch = createStopwatch(showElapsed)
+    cue = createCue(showCueReady)
+    unmount(stopOperations)
+  })
+
+  const startStopwatch = () => {
+    cue.cancel()
+    stopwatch.start()
+    showElapsed(0)
+  }
+
+  const startCue = () => {
+    stopwatch.cancel()
+    cue.start()
+    state.set({ message: 'Cue in three seconds' })
+  }
+
+  const showElapsed = (seconds) => {
+    state.set({ message: `Elapsed: ${seconds} s` })
+  }
+
+  const showCueReady = () => {
+    state.set({ message: 'Cue ready' })
+  }
+
+  const closeControls = () => {
+    stopOperations()
+    state.set({
+      open: false,
+      message: '',
+    })
+  }
+
+  const stopOperations = () => {
+    stopwatch.cancel()
+    cue.cancel()
+  }
+}
+
+export const model = {
+  open: true,
+  message: '',
+}
+```
+
+```astro
+<!-- index.astro -->
+<script>
+  import { register } from 'shared/main'
+  import * as RehearsalControls from './index.js'
+
+  register('rehearsal-controls', RehearsalControls)
+</script>
+
+<rehearsal-controls>
+  <template>
+    <section html-if="open" aria-label="Rehearsal controls">
+      <button type="button" data-stopwatch>Start stopwatch</button>
+      <button type="button" data-cue>Schedule cue</button>
+      <button type="button" data-close>Close controls</button>
+      <p role="status">{'{{ message }}'}</p>
+    </section>
+  </template>
+</rehearsal-controls>
+```
+
+Clicking **Schedule cue** stops the stopwatch and publishes the pending
+message with `state.set`. The cue callback publishes the ready message and
+the template renders it in the status region. Closing hides the controls and
+stops both timers. Unmounting runs the same cleanup without updating UI state.
+These timers only report local progress and completion. For a fallible
+operation, also define how the module reports failures and let the controller
+map those outcomes to feedback. If the result needs persistence, the controller
+dispatches it as data and renders the outcome from the store subscription.
+
 ## Prevent initially closed UI from flashing
 
 In server-rendered or static HTML, Jails directives such as `html-if` and `html-class` are not applied by the browser before Jails initializes. A modal, backdrop, or empty styled notice can therefore appear briefly even when its initial Jails state is closed or empty.

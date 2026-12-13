@@ -42,3 +42,5 @@ Order workflows by their actual dependencies. For example, set up a requested ne
 For workflows that create or modify shared state, read [Jails store conventions](references/standards/jails-store.md) before implementation.
 
 For workflows that create or modify UI, read [the SVG and icon standard](references/standards/icons.md) and [the Jails rendering standard](references/standards/jails-rendering.md) before implementation. Read [the Tailwind standard](references/standards/tailwind.md) before styling and [UI Clean Architecture](references/standards/ui-clean-architecture.md) before screen work. Verify the actual component boundaries before delivering screen changes. Resolve upstream Jails guidance through [the upstream catalog](references/standards/upstream-skills.md), including the stdlib reuse checks when creating or editing components.
+
+For screens and components with several interactive capabilities, apply [the internal module boundaries](references/standards/ui-clean-architecture.md#organize-interactive-behavior-by-capability) and review [the Jails controller and template example](references/standards/jails-rendering.md#example-rehearsal-controls).

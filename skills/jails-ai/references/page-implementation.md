@@ -48,6 +48,8 @@ Before implementation, record a concise section-to-file map: the screen domain, 
 
 Implement the page through these boundaries from the start. Do not build the entire screen in one Astro/HTML file as an intermediate shortcut and leave extraction for later. The route delegates, the domain index composes, and section Components own their markup and local behavior. A static page still requires structural decomposition; absence of JavaScript does not make section boundaries optional.
 
+For each section that combines interactive operations, record their [internal module boundaries](standards/ui-clean-architecture.md#organize-interactive-behavior-by-capability) alongside the section map. Identify each operation's public contract, resource owner, and close or unmount behavior. Use [the rehearsal controls example](standards/jails-rendering.md#example-rehearsal-controls) to connect the modules in `main` and trace results through `state.set` to the template. Before delivery, follow the same path in the actual source and exercise success, failures, mode changes, close, and unmount where applicable.
+
 ## Image-based references
 
 For screenshots or layout images, read [the visual reproduction workflow](visual-reproduction.md). Measure the reference before coding, reproduce its content and geometry within the shared standards, and use controlled browser captures and regional comparisons to correct discrepancies. A passing build or a subjective visual estimate does not establish 95% similarity.

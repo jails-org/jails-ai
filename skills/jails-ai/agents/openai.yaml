@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jails.ai"
+  short_description: "Choose and run available Jails.ai workflows"
+  default_prompt: "Use $jails-ai to show what I can do in this project."

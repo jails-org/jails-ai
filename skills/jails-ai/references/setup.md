@@ -1,23 +1,16 @@
----
-name: jails-ai-setup
-description: Scaffold front-end applications from jails-org/Starter-Kit with jails-ai, UI Clean Architecture, Jails, and jails.stdlib. Use when setting up an application with this stack or when the user invokes jails-ai-setup.
----
+# Set up an application
 
-# jails-ai Setup
-
-Invoke this skill with `/jails-ai-setup` in GitHub Copilot Chat, or `$jails-ai-setup` in agents that support dollar mentions. The skill must be installed in a discovery location supported by the agent.
-
-Prepare an executable foundation with UI Clean Architecture, Jails for interface behavior, and jails.stdlib for the required capabilities. This skill coordinates setup; technical contracts belong to the upstream skills.
+Prepare an executable foundation with UI Clean Architecture, Jails for interface behavior, and jails.stdlib for the required capabilities. The upstream skills define the technical contracts.
 
 ## Shared jails-ai standards
 
-Before creating or modifying interface styles, read and apply [the shared Tailwind standard](references/standards/tailwind.md). Include the shared Tailwind and SVG/icon conventions in the generated application's architecture or styling documentation.
+Before creating or modifying interface styles, read and apply [the shared Tailwind standard](standards/tailwind.md). Include the shared Tailwind and SVG/icon conventions in the generated application's architecture or styling documentation.
 
-When creating or modifying Jails UI, read and apply [the Jails component and rendering standard](references/standards/jails-rendering.md).
+When creating or modifying Jails UI, read and apply [the Jails component and rendering standard](standards/jails-rendering.md).
 
 ## Shared SVG and icon convention
 
-Read and apply [the shared SVG and icon standard](references/standards/icons.md) before creating or modifying UI. Inspect and reuse `src/shared/components/icon/index.astro` and `public/icons/` from the scaffold, or recreate the component using the base repository's pattern if absent. Render SVGs through that component. When adapting existing HTML, extract embedded SVGs into the corresponding asset files and replace them with Icon usages. Verify asset resolution and rendered appearance before delivery.
+Read and apply [the shared SVG and icon standard](standards/icons.md) before creating or modifying UI. Inspect and reuse `src/shared/components/icon/index.astro` and `public/icons/` from the scaffold, or recreate the component using the base repository's pattern if absent. Render SVGs through that component. When adapting existing HTML, extract embedded SVGs into the corresponding asset files and replace them with Icon usages. Verify asset resolution and rendered appearance before delivery.
 
 ## Ask where to create the project
 
@@ -29,9 +22,9 @@ Resolve the destination against the original working directory:
 - **Specific path:** use the supplied absolute path, or resolve a relative path against the current working directory.
 - **New folder:** create the supplied folder name directly inside the current working directory.
 
-Inspect local instructions and the destination before writing. Preserve existing files and repository metadata. If the destination contains files, compare them with the starter and ask how to handle conflicting files before copying; never overwrite or delete user work silently. This repository distributes skills: create an application here only if the user explicitly chooses it as the destination.
+Inspect local instructions and the destination before writing. Preserve existing files and repository metadata. If the destination contains files, compare them with the starter and ask how to handle conflicting files before copying; never overwrite or delete user work silently. The Jails.ai repository distributes the skill: create an application here only if the user explicitly chooses it as the destination.
 
-Check the chosen destination for [project extensions](references/standards/project-extensions.md) before scaffolding. Use relevant guidance for requested adaptations and preserve the project's extension files when copying the starter.
+Check the chosen destination for [project extensions](standards/project-extensions.md) before scaffolding. Use relevant guidance for requested adaptations and preserve the project's extension files when copying the starter.
 
 ## Scaffold from Starter-Kit
 
@@ -48,7 +41,7 @@ The source was reviewed at commit `a9708be56ee8c228d0fe205bfb2cb3dad7753292`. Th
 
 ## Load upstream skills
 
-Read [the references and resolution procedure](references/standards/upstream-skills.md) before implementation. Resolve `ui-clean-arch`, `jails`, and `jails-stdlib` by their exact names and read their `SKILL.md` files. Load additional references linked by each skill only when needed.
+Read [the references and resolution procedure](standards/upstream-skills.md) before implementation. Resolve `ui-clean-arch`, `jails`, and `jails-stdlib` by their exact names and read their `SKILL.md` files. Load additional references linked by each skill only when needed.
 
 Their responsibilities complement each other:
 
@@ -65,10 +58,10 @@ and its colocated Jails controller as a namespace. Register its own
 custom-element tag from a `<script>` in that Component's
 `.astro` entrypoint, immediately before the custom element's opening tag. Keep `src/shared/main.ts` domain-agnostic: use it for
 shared startup and genuinely shared registrations, never as a list of
-screen-specific Components. Follow the [shared Jails rendering standard](references/standards/jails-rendering.md) and
+screen-specific Components. Follow the [shared Jails rendering standard](standards/jails-rendering.md) and
 ensure all registrations run before `start()`.
 
-Review the scaffold with the upstream skills and [the shared UI Clean Architecture acceptance criteria](references/standards/ui-clean-architecture.md) before making any requested adaptations. Create only the abstractions required by the initial screen. Keep component-local state local; use the screen Store for propagation or persistence as specified by `ui-clean-arch`.
+Review the scaffold with the upstream skills and [the shared UI Clean Architecture acceptance criteria](standards/ui-clean-architecture.md) before making any requested adaptations. Create only the abstractions required by the initial screen. Keep component-local state local; use the screen Store for propagation or persistence as specified by `ui-clean-arch`.
 
 Register complete Jails component modules before `start()`. In SSR/SSG, initialize browser APIs only during the client phase. Connect subscriptions to state and release resources on unmount according to the upstream skills. Check the installed exports and versions before applying examples; a skill revision does not pin a JavaScript package version.
 

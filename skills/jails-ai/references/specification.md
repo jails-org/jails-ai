@@ -1,18 +1,11 @@
----
-name: jails-ai-spec
-description: Specify and implement pages, behavior, and rules from requirements, screenshots, layout images, or design references with measured visual verification, or extract a PRD/documentation from an existing application. Maintain domain-organized documentation in the project-root specification/ directory using UI Clean Architecture and Jails guidance.
----
-
-# jails-ai Spec
-
-Invoke with `/jails-ai-spec` in GitHub Copilot Chat or `$jails-ai-spec` in agents supporting dollar mentions.
+# Specify, implement, or document an application
 
 Turn supplied page requirements, behavior, or business rules into a persistent application specification and a working implementation. This is the single entrypoint for creating screens and implementing rules; a page request does not require a separate behavior-only specification. In implementation mode, documentation alone does not complete the workflow. Create missing abstractions when needed and reuse existing ones when their responsibilities match.
 
 ## Select the workflow
 
 - **Specify and implement:** create or modify pages, behavior, or rules from supplied requirements and references, documenting and implementing the requested result.
-- **Extract documentation:** derive a PRD or application documentation from an existing project, recording rules and evidence in `specification/` without changing application code. Follow [the extraction workflow](references/extract-project.md).
+- **Extract documentation:** derive a PRD or application documentation from an existing project, recording rules and evidence in `specification/` without changing application code. Follow [the extraction workflow](extract-project.md).
 - **Extract and implement:** use this combined mode only when the developer requests both. Separate observed behavior from desired changes and resolve material ambiguity before implementing.
 
 Infer the mode from the request. If the intent is unclear, ask whether the developer wants documentation, implementation, or both. An extraction request is complete when scoped documentation and coverage are accurate; it does not require code changes.
@@ -29,25 +22,23 @@ If sources are inaccessible, request the needed text, export, image, or access a
 
 ## Reproduce a screenshot or layout image
 
-When an image supplies the target layout, read [the visual reproduction workflow](references/visual-reproduction.md) before implementing. It defines reference measurements, asset and font matching, controlled browser captures, regional comparisons, and a correction loop targeting at least 95% measured similarity. Apply it alongside the page implementation workflow and architecture standards.
+When an image supplies the target layout, read [the visual reproduction workflow](visual-reproduction.md) before implementing. It defines reference measurements, asset and font matching, controlled browser captures, regional comparisons, and a correction loop targeting at least 95% measured similarity. Apply it alongside the page implementation workflow and architecture standards.
 
 Treat 95% as a verification target, never a promise inferred from appearance. Record the metric and evidence; without comparable captures and an executed comparison, report fidelity as unverified. Preserve shared styling constraints and disclose any constraint preventing the target.
 
 ## Locate the application and understand the scope
 
-Identify the target application's root from the request, workspace, manifest, and local instructions. In a monorepo, use the application root, not automatically the repository root. Ask for the target if ambiguous. Read the overview and domain/page index in `specification/readme.md`, then retrieve relevant domain readmes, topic files, linked shared rules, source, tests, and documentation before changing anything. Follow [the specification organization guide](references/specification-organization.md) for focused retrieval and updates. The destination is the application being specified, not the installed skill directory or the jails-ai distribution repository.
+Identify the target application's root from the request, workspace, manifest, and local instructions. In a monorepo, use the application root, not automatically the repository root. Ask for the target if ambiguous. Read the overview and domain/page index in `specification/readme.md`, then retrieve relevant domain readmes, topic files, linked shared rules, source, tests, and documentation before changing anything. Follow [the specification organization guide](specification-organization.md) for focused retrieval and updates. The destination is the application being specified, not the installed skill directory or the jails-ai distribution repository.
 
 Inspect package scripts, installed versions, routes, layouts, aliases, and styles. An existing application can have no screens yet. Use its manifest, configuration, and source to distinguish it from a directory without an application.
 
-At the application root, use [the project extension discovery workflow](references/standards/project-extensions.md) before interpreting screen or behavior requirements, extracting documentation, or choosing components and styles. If setup is needed, do this once the application root is established.
+At the application root, use [the project extension discovery workflow](standards/project-extensions.md) before interpreting screen or behavior requirements, extracting documentation, or choosing components and styles. If setup is needed, do this once the application root is established.
 
 ### Set up a new application when needed
 
-When an implementation request would create the first screen or feature and no target application exists, load `jails-ai-setup` and use its destination workflow. Ask whether the developer wants to start the project in the current directory or at another location, including a new subfolder. Collect the path or folder name as needed. If the developer already explicitly chose a destination for the new project, use that choice. Wait for the destination before writing files.
+When an implementation request would create the first screen or feature and no target application exists, follow the [setup workflow](setup.md) in the same task. Reuse a previously chosen destination or collect it through the setup workflow before writing files. Follow its safeguards for existing files. After setup succeeds, use the scaffolded application root for the specification and continue implementing the original request. If setup is declined or blocked, report that outcome and continue any independent requirements work. Extraction-only requests require an existing application.
 
-Once the destination is chosen, run `jails-ai-setup` in the same task using that answer. If there is no dedicated skill invocation mechanism, read its `SKILL.md` and carry out its workflow directly. Follow its safeguards for existing files. After setup succeeds, use the scaffolded application root for the specification and continue implementing the original request. If setup is declined or blocked, report that outcome and continue any independent requirements work. Extraction-only requests require an existing application.
-
-For page creation or UI changes, read [the page implementation workflow](references/page-implementation.md) before coding, including its required Starter-Kit example inspection.
+For page creation or UI changes, read [the page implementation workflow](page-implementation.md) before coding, including its required Starter-Kit example inspection.
 
 Extract the trigger, actor, preconditions, inputs, expected outcomes, affected screens or sections, state propagation, persistence requirements, integrations, and applicable failure cases. Follow supplied documents and existing contracts; do not invent business decisions. Inspect the current implementation to distinguish missing behavior from behavior that already meets the rule.
 
@@ -55,7 +46,7 @@ Extract the trigger, actor, preconditions, inputs, expected outcomes, affected s
 
 For extraction-only work, use `ui-clean-arch` to interpret responsibilities while documenting actual implementation; do not require or perform an architectural migration. The implementation decisions below apply when code changes are in scope.
 
-Read [the upstream skill catalog](references/standards/upstream-skills.md), then resolve and read `ui-clean-arch` and its architecture specification before choosing abstractions or implementing. Apply [the shared architecture acceptance criteria](references/standards/ui-clean-architecture.md). These references are required, not optional suggestions.
+Read [the upstream skill catalog](standards/upstream-skills.md), then resolve and read `ui-clean-arch` and its architecture specification before choosing abstractions or implementing. Apply [the shared architecture acceptance criteria](standards/ui-clean-architecture.md). These references are required, not optional suggestions.
 
 Use the upstream architecture contracts to assign each behavior to its owner and decide whether its resources are screen-exclusive or shared. A business-rule label alone does not determine the owner.
 
@@ -74,7 +65,7 @@ Create `specification/` at the application root if missing; otherwise update its
 
 Preserve unrelated rules, existing identifiers, and useful organization. Find the matching rule before adding an entry: update or extend it when the request concerns the same behavior, rather than duplicating or contradicting it. If the requested change conflicts with an existing rule and the intended replacement is unclear, ask the developer. Do not automatically promote undocumented legacy behavior into a confirmed business requirement.
 
-Write the specification in English, preserving exact code identifiers and required product literals. Read [the specification organization guide](references/specification-organization.md) and organize requirements into actual domain/page folders, with a project overview and route/domain index in the root readme, plus linked domain summaries, stable rule identifiers, acceptance criteria, evidence, and open questions in their owning files. If a legacy `specification.md` exists, follow the guide's migration procedure before treating the directory as canonical.
+Write the specification in English, preserving exact code identifiers and required product literals. Read [the specification organization guide](specification-organization.md) and organize requirements into actual domain/page folders, with a project overview and route/domain index in the root readme, plus linked domain summaries, stable rule identifiers, acceptance criteria, evidence, and open questions in their owning files. If a legacy `specification.md` exists, follow the guide's migration procedure before treating the directory as canonical.
 
 Keep requirement authority separate from implementation status. Confirmed developer requirements, behavior observed in source/runtime, and inferred intent must remain distinguishable. Record confirmed requirements before implementing them; do not mark a draft as confirmed or a rule as implemented just because it was documented. Record verification only when supported by actual checks.
 
@@ -84,13 +75,13 @@ For large specifications, read the root index and relevant linked domain/topic f
 
 Skip this section for extraction-only requests. Follow it when implementation is requested.
 
-For screen work, follow [the page implementation workflow](references/page-implementation.md) as well as the responsibility map. Before writing markup, record a section-to-file map and create structural Components with their own folders and index entries. The route delegates, the domain index composes, and Components own section markup. A static screen still requires these boundaries; do not leave an entire multi-section page in a single file.
+For screen work, follow [the page implementation workflow](page-implementation.md) as well as the responsibility map. Before writing markup, record a section-to-file map and create structural Components with their own folders and index entries. The route delegates, the domain index composes, and Components own section markup. A static screen still requires these boundaries; do not leave an entire multi-section page in a single file.
 
 Create missing components, actions, Services, or Entities according to the responsibility map. Reuse and modify existing implementations when appropriate; do not duplicate working behavior or create empty layers. Limit changes to the specified behavior and necessary integration, preserving unrelated application functionality.
 
-For Jails behavior, read the `jails` skill and relevant `jails-stdlib` references through the upstream catalog. Apply [the Jails component and rendering standard](references/standards/jails-rendering.md) when creating or modifying Jails UI. Inspect actual Starter-Kit-derived components, registration, state, and lifecycle examples in the application before coding. Verify installed API contracts instead of guessing from module names. Bridge Store subscriptions to component state and release resources on unmount where applicable.
+For Jails behavior, read the `jails` skill and relevant `jails-stdlib` references through the upstream catalog. Apply [the Jails component and rendering standard](standards/jails-rendering.md) when creating or modifying Jails UI. Inspect actual Starter-Kit-derived components, registration, state, and lifecycle examples in the application before coding. Verify installed API contracts instead of guessing from module names. Bridge Store subscriptions to component state and release resources on unmount where applicable.
 
-If UI is created or modified, read [the Tailwind standard](references/standards/tailwind.md) and [the SVG/icon standard](references/standards/icons.md). Preserve structural Component boundaries: route delegation, screen composition in the domain index, and section markup in its owning Component. Use built-in Tailwind classes and the base Icon component, extracting inline SVGs to the template's asset directory.
+If UI is created or modified, read [the Tailwind standard](standards/tailwind.md) and [the SVG/icon standard](standards/icons.md). Preserve structural Component boundaries: route delegation, screen composition in the domain index, and section markup in its owning Component. Use built-in Tailwind classes and the base Icon component, extracting inline SVGs to the template's asset directory.
 
 Keep TypeScript definitions in context-owned `types.ts` files as required by `ui-clean-arch`. Do not fabricate backend contracts, successful submissions, or persistence guarantees. If a missing integration prevents completion, document the precise gap and report the behavior as incomplete.
 

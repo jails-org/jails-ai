@@ -1,11 +1,4 @@
----
-name: jails-ai-mock
-description: Create JSON response fixtures organized by screen domain under public/mocks/ from instructions identifying dynamic screen data. Follow a supplied schema or propose a service-ready contract, then show the developer the resulting JSON structure.
----
-
-# jails-ai Mock
-
-Invoke with `/jails-ai-mock` in GitHub Copilot Chat or `$jails-ai-mock` in agents supporting dollar mentions.
+# Create mock responses
 
 Create mock response files for the dynamic data identified by the developer. The primary deliverable is valid JSON in the target application's `public/mocks/<domain>/` directory, plus a readable explanation of its contract. Do not wire the mock into the application or replace existing data sources unless requested.
 
@@ -23,7 +16,7 @@ Use a question mechanism that supports the requested input. If a tool accepts on
 
 Locate the target application root from the request and project context. Inspect local instructions, the relevant screen, its Services and Entities, existing mocks, and `specification/readme.md` and relevant domain/topic documents when present. Ask for the project or screen only when ambiguous. Write fixtures in the application, not in the installed skill directory or the jails-ai distribution repository.
 
-Use [the project extension discovery workflow](references/standards/project-extensions.md) before proposing a response contract or generating fixtures. Apply relevant fixture, data, and Service conventions alongside the supplied contract.
+Use [the project extension discovery workflow](standards/project-extensions.md) before proposing a response contract or generating fixtures. Apply relevant fixture, data, and Service conventions alongside the supplied contract.
 
 Use `public/mocks/<domain>/`, following the Starter-Kit's public asset directory; treat `publick/mocks/` as a spelling error unless the developer explicitly requires that literal directory. Create missing directories as needed. If the application configures a different public root, identify it and clarify the destination before writing an unserved fixture.
 
@@ -54,7 +47,7 @@ When the developer supplies an exact response schema, signature, example contrac
 - Generate representative values consistent with that contract. Ask about contradictory requirements rather than silently changing the schema.
 - Treat an example as evidence of its visible structure; do not infer constraints it does not establish.
 
-When no exact contract exists, complete the focused discovery above, then propose and write a practical JSON response based on the developer's answers, the screen, and requested behavior. Creating the proposed contract is part of this skill; do not require the developer to supply a schema. Do not skip discovery and silently infer dynamic fields solely from visible UI.
+When no exact contract exists, complete the focused discovery above, then propose and write a practical JSON response based on the developer's answers, the screen, and requested behavior. Creating the proposed contract is part of this workflow; do not require the developer to supply a schema. Do not skip discovery and silently infer dynamic fields solely from visible UI.
 
 Keep the proposed response data-oriented and usable by a future Service. Follow existing project naming conventions; otherwise use consistent English camelCase field names. Use stable fictional identifiers, correctly typed values, coherent relationships and totals, explicit units or currency when needed, and unambiguous dates. Keep presentation markup, Tailwind classes, SVG bodies, and component configuration out of response data. Avoid unnecessary envelopes, pagination, and metadata when the use case does not need them.
 
@@ -70,13 +63,13 @@ Write UTF-8, consistently indented, strict JSON: no comments, trailing commas, u
 
 ## Application integration when requested
 
-Read `ui-clean-arch` and its specification through [the upstream catalog](references/standards/upstream-skills.md), and apply [the architecture acceptance criteria](references/standards/ui-clean-architecture.md). Load the relevant `jails` and `jails-stdlib` guidance for changed behavior and inspect the existing Starter-Kit examples.
+Read `ui-clean-arch` and its specification through [the upstream catalog](standards/upstream-skills.md), and apply [the architecture acceptance criteria](standards/ui-clean-architecture.md). Load the relevant `jails` and `jails-stdlib` guidance for changed behavior and inspect the existing Starter-Kit examples.
 
 Read mock responses through the appropriate Service boundary; do not embed fetch or storage access in Components or Stores. Use Entities for necessary semantic adaptation, and the screen Store for cross-component propagation or persistence. A static fixture does not implement filtering, mutations, pagination, latency, or error handling merely by containing fields describing them.
 
-If UI changes are requested, read and apply [the Tailwind standard](references/standards/tailwind.md) before styling and [the SVG/icon standard](references/standards/icons.md) before changing UI. Keep shared conventions and structural component boundaries intact.
+If UI changes are requested, read and apply [the Tailwind standard](standards/tailwind.md) before styling and [the SVG/icon standard](standards/icons.md) before changing UI. Keep shared conventions and structural component boundaries intact.
 
-For Jails UI changes, apply [the shared Jails component and rendering standard](references/standards/jails-rendering.md). Apply the upstream catalog’s review to all Jails code changes.
+For Jails UI changes, apply [the shared Jails component and rendering standard](standards/jails-rendering.md). Apply the upstream catalog’s review to all Jails code changes.
 
 ## Validate and show the developer
 

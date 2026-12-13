@@ -1,11 +1,4 @@
----
-name: jails-ai-performance
-description: Diagnose and improve front-end performance and perceived fluidity using Core Web Vitals (LCP, INP, and CLS). Ask about the problem or explore the application when the developer does not know where to start; implement and verify focused fixes.
----
-
-# jails-ai Performance
-
-Invoke with `/jails-ai-performance` in GitHub Copilot Chat or `$jails-ai-performance` in agents supporting dollar mentions.
+# Investigate and improve performance
 
 Investigate technical causes of poor UX, implement focused improvements, and verify their effects using Core Web Vitals and actual user journeys. Preserve intended design, content, and behavior. Do not expand a targeted request into unrelated optimizations or redesigns.
 
@@ -21,9 +14,9 @@ If the developer does not know, says the application feels slow, or asks for a g
 
 Locate the target application and affected routes from context. Read local instructions, package scripts, build configuration, relevant source, and existing performance tooling. Inspect `specification/readme.md` and the relevant domain/topic documents when present to preserve required behavior.
 
-Use [the project extension discovery workflow](references/standards/project-extensions.md) before choosing the baseline or proposing changes. Apply relevant performance budgets, measurement conventions, and UI constraints from the project.
+Use [the project extension discovery workflow](standards/project-extensions.md) before choosing the baseline or proposing changes. Apply relevant performance budgets, measurement conventions, and UI constraints from the project.
 
-Read [the Core Web Vitals investigation method](references/core-web-vitals.md) before making code changes. Use its field-evidence, reproducible browser journey, source-attribution, and prioritization process. Load [the detailed CLS and font workflow](references/layout-shift.md) when visual instability or font loading is relevant, rather than assuming fonts are always the cause.
+Read [the Core Web Vitals investigation method](core-web-vitals.md) before making code changes. Use its field-evidence, reproducible browser journey, source-attribution, and prioritization process. Load [the detailed CLS and font workflow](layout-shift.md) when visual instability or font loading is relevant, rather than assuming fonts are always the cause.
 
 For a general exploration, inspect the entry route and a small representative set of routes selected from actual project structure: a content-heavy page and an interaction-heavy page when they exist. Exercise the key interactions rather than running a load-only audit. Expand coverage when findings indicate a shared cause or another important journey; report the scope actually explored.
 
@@ -39,11 +32,11 @@ For a general review, implement the highest-confidence improvements within the r
 
 ## Preserve jails-ai conventions
 
-Apply [the shared architecture criteria](references/standards/ui-clean-architecture.md) when changing screen code. Resolve `ui-clean-arch` and relevant Jails skills through [the upstream catalog](references/standards/upstream-skills.md) when changing their abstractions or behavior. Preserve section ownership and existing application patterns; performance work does not authorize architectural replacement.
+Apply [the shared architecture criteria](standards/ui-clean-architecture.md) when changing screen code. Resolve `ui-clean-arch` and relevant Jails skills through [the upstream catalog](standards/upstream-skills.md) when changing their abstractions or behavior. Preserve section ownership and existing application patterns; performance work does not authorize architectural replacement.
 
-Apply [the Jails component and rendering standard](references/standards/jails-rendering.md) when creating or modifying Jails UI, including when investigating flashes before initialization.
+Apply [the Jails component and rendering standard](standards/jails-rendering.md) when creating or modifying Jails UI, including when investigating flashes before initialization.
 
-Read [the Tailwind standard](references/standards/tailwind.md) before styling changes and [the SVG/icon standard](references/standards/icons.md) before creating or modifying UI. Use built-in utilities for layout reservations where suitable and preserve the base Icon rendering boundary.
+Read [the Tailwind standard](standards/tailwind.md) before styling changes and [the SVG/icon standard](standards/icons.md) before creating or modifying UI. Use built-in utilities for layout reservations where suitable and preserve the base Icon rendering boundary.
 
 The supplied font workflow explicitly permits justified font-loading configuration and fallback metric descriptors such as `size-adjust`, `ascent-override`, and `descent-override`. Keep these scoped to the font-loading fix; this does not authorize unrelated Tailwind theme extensions, custom utilities, or visual redesign. Document any portability requirements introduced by the chosen font configuration.
 

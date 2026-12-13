@@ -2,7 +2,7 @@
   <img width="280" alt="jails-logo" src="https://github.com/user-attachments/assets/b121dbd0-4221-4a48-92c6-2a9e4d8ede32" /><strong>.ai</strong><br/><br/>
   <p><strong>Build more. Keep every change understandable.</strong></p>
   <p>AI-assisted frontend development with a lightweight stack, clear architectural boundaries,<br />and the developer in control.</p>
-  <p><a href="#quick-start">Quick start</a> · <a href="#the-skills">Skills</a> · <a href="#architecture-that-supports-review">Architecture</a> · <a href="#contributing">Contributing</a></p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#workflows">Workflows</a> · <a href="#architecture-that-supports-review">Architecture</a> · <a href="#contributing">Contributing</a></p>
 </div>
 
 ## Why Jails.ai
@@ -19,9 +19,9 @@ Jails.ai draws on more than 20 years of development experience across projects. 
 
 ## What this repository provides
 
-This repository is a collection of **Agent Skills**: instructions and on-demand references that guide a coding agent through specific development workflows. It follows the [Agent Skills specification](https://agentskills.io/specification) and works with the [skills CLI](https://github.com/vercel-labs/skills).
+This repository provides **Jails.ai**, an Agent Skill with on-demand references for front-end development workflows. It follows the [Agent Skills specification](https://agentskills.io/specification) and works with the [skills CLI](https://github.com/vercel-labs/skills).
 
-The skills coordinate application setup, specifications and implementation, mock responses, performance investigations, and project extensions. They compose the upstream `ui-clean-arch`, `jails`, and `jails-stdlib` skills.
+Start with `jails-ai` to choose a workflow for application setup, specifications and implementation, mock responses, performance investigations, or project extensions. These workflows use the upstream `ui-clean-arch`, `jails`, and `jails-stdlib` skills.
 
 The application foundation comes from [jails-org/Starter-Kit](https://github.com/jails-org/Starter-Kit): Astro, TypeScript, Jails, jails.stdlib, Tailwind, Vitest, and Playwright. This distribution repository itself does not contain a generated application or a `jails-ai` terminal executable.
 
@@ -37,10 +37,10 @@ git clone https://github.com/jails-org/jails-ai.git
 
 ### 2. Install into your target workspace
 
-From the project or workspace where you want the skills available, run:
+From the project or workspace where you want the skill available, run:
 
 ```bash
-npx skills add /absolute/path/to/jails-ai --skill jails-ai-setup jails-ai-spec jails-ai-mock jails-ai-performance jails-ai-extension
+npx skills add /absolute/path/to/jails-ai --skill jails-ai
 ```
 
 Replace `/absolute/path/to/jails-ai` with the absolute path to your clone and select your coding agent. The agent fetches the required guidance from Javiani/agent-skills on demand. Installing those upstream skills separately is unnecessary. See the [upstream catalog](standards/upstream-skills.md#load-upstream-guidance-on-demand) for the fetch procedure.
@@ -51,42 +51,44 @@ To inspect the local catalog before installation:
 npx skills add /absolute/path/to/jails-ai --list
 ```
 
-Cloning the repository is not enough to make its skills available to an agent. Run installation from each target workspace where you need them.
+Run the installation from each target workspace where you need Jails.ai. If you previously installed the standalone workflows, remove those old installations from your agent’s skill locations before installing this version.
 
-### 3. Ask your agent to create an application
+### 3. Start with Jails.ai
 
 In agents supporting dollar mentions:
 
 ```text
-$jails-ai-setup Create the application foundation in ./my-app.
+$jails-ai
 ```
 
 In GitHub Copilot Chat:
 
 ```text
-/jails-ai-setup Create the application foundation in ./my-app.
+/jails-ai
 ```
 
 These are **agent chat instructions**, not shell commands. Invocation syntax and autocomplete depend on the client.
 
-The setup skill fetches the Starter-Kit, installs its dependencies, and verifies the application. Use the generated application's README for its exact development and verification commands.
+The skill offers actions based on the current project and its workflow references. Use radio buttons for a single choice and checkboxes to combine compatible actions when supported by the client. The router asks for text only when it needs a value such as a destination path. If you already know what you want, add it to the invocation, for example `$jails-ai Create the application foundation in ./my-app.`
 
-## The skills
+The setup workflow fetches the Starter-Kit, installs its dependencies, and verifies the application. Use the generated application's README for its exact development and verification commands.
 
-| Skill | Use it to | Primary output |
-| --- | --- | --- |
-| [jails-ai-setup](skills/jails-ai-setup/SKILL.md) | Create an application foundation from the Starter-Kit. | A scaffold with its stack, architecture, and source revision documented. |
-| [jails-ai-spec](skills/jails-ai-spec/SKILL.md) | Specify and build screens or behaviors, or document an existing application. | A cumulative `specification/` directory and implementation when requested. |
-| [jails-ai-mock](skills/jails-ai-mock/SKILL.md) | Model dynamic screen data and create response fixtures. | Valid JSON under `public/mocks/<domain>/`. |
-| [jails-ai-performance](skills/jails-ai-performance/SKILL.md) | Investigate and improve loading, responsiveness, and visual stability. | Evidence-based findings and verified, focused fixes. |
-| [jails-ai-extension](skills/jails-ai-extension/SKILL.md) | Save reusable project guidance for the other Jails.ai skills. | An application-local index and topic files under `.jails-ai/extensions/`. |
+## Workflows
+
+| Workflow | Primary output |
+| --- | --- |
+| [Setup](skills/jails-ai/references/setup.md) | A Starter-Kit scaffold with its stack, architecture, and source revision documented. |
+| [Specification](skills/jails-ai/references/specification.md) | A cumulative `specification/` directory and implementation when requested. |
+| [Mock responses](skills/jails-ai/references/mock-responses.md) | Valid JSON under `public/mocks/<domain>/`. |
+| [Performance](skills/jails-ai/references/performance.md) | Evidence-based findings and verified, focused fixes. |
+| [Project guidance](skills/jails-ai/references/project-guidance.md) | An application-local index and topic files under `.jails-ai/extensions/`. |
 
 The following examples use Copilot's `/` syntax. Use `$` instead in clients that support dollar mentions.
 
 ### Set up the foundation
 
 ```text
-/jails-ai-setup Create the application foundation in ./my-app.
+/jails-ai Create the application foundation in ./my-app.
 ```
 
 Setup asks where to create the application unless you already supplied a destination. It fetches the Starter-Kit, copies its contents including dotfiles without importing Git metadata, and installs dependencies using the starter's lockfile. Existing files are preserved; conflicts are resolved with you before copying.
@@ -98,19 +100,19 @@ The starter's stack and initial screen remain in place unless you request change
 Provide descriptions, PRDs, documentation, images, or reference URLs, including Figma links.
 
 ```text
-/jails-ai-spec Build an orders page from the attached PRD and layout image.
+/jails-ai Build an orders page from the attached PRD and layout image.
 ```
 
 For a focused behavior change:
 
 ```text
-/jails-ai-spec When the category filter changes, update the results and summary without reloading. Reset the filter when leaving the page.
+/jails-ai When the category filter changes, update the results and summary without reloading. Reset the filter when leaving the page.
 ```
 
 For documentation of an existing project:
 
 ```text
-/jails-ai-spec Extract a PRD from this application. Organize specification/ into shared information and domain/page folders. Do not change application behavior.
+/jails-ai Extract a PRD from this application. Organize specification/ into shared information and domain/page folders. Do not change application behavior.
 ```
 
 The skill keeps requirements cumulative and scoped:
@@ -130,7 +132,7 @@ Documentation extraction traces routes, behavior, tests, and available runtime e
 ### Create mock responses
 
 ```text
-/jails-ai-mock Create an orders response for the dynamic order list and summary totals. Propose a contract because the API schema is not defined yet.
+/jails-ai Create an orders response for the dynamic order list and summary totals. Propose a contract because the API schema is not defined yet.
 ```
 
 The skill first checks whether a response contract exists. With a contract, it uses the supplied schema. Without one, it asks focused questions about fields, relationships, types, and scenarios before proposing the structure.
@@ -142,7 +144,7 @@ The skill previews the saved JSON, explains important fields and assumptions, an
 ### Investigate performance
 
 ```text
-/jails-ai-performance The application feels slow, but I do not know where to start. Explore the main pages and interactions, prioritize the causes, and implement focused improvements.
+/jails-ai The application feels slow, but I do not know where to start. Explore the main pages and interactions, prioritize the causes, and implement focused improvements.
 ```
 
 The skill starts with the reported symptom, or explores representative journeys if the cause is unclear. It investigates Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS), using available field evidence, browser traces, targeted audits, and source attribution.
@@ -154,10 +156,10 @@ For font-related layout shifts, the skill preserves the intended design and does
 ### Record project conventions
 
 ```text
-/jails-ai-extension Document our existing design system so future screens reuse its components and tokens. Use docs/design-system.md and the shared components as sources.
+/jails-ai Document our existing design system so future screens reuse its components and tokens. Use docs/design-system.md and the shared components as sources.
 ```
 
-The skill saves the guidance in the application, for example in `.jails-ai/extensions/design-system.md`, and registers it in `.jails-ai/extensions/readme.md`. Setup, specification, mock, and performance workflows check that index and load entries relevant to their work. Install the updated versions of those skills to use this behavior in an existing workspace. See the [project extensions standard](standards/project-extensions.md).
+The skill saves the guidance in the application, for example in `.jails-ai/extensions/design-system.md`, and registers it in `.jails-ai/extensions/readme.md`. Setup, specification, mock, and performance workflows check that index and load entries relevant to their work. See the [project extensions standard](standards/project-extensions.md).
 
 Jails.ai also captures confirmed conventions shared during ordinary work. If you say “All forms in this app use the shared Field component” while requesting a screen, the workflow records the convention and continues building the screen. Instructions scoped to a single task stay with that task.
 
@@ -170,9 +172,9 @@ A clear architecture gives both the agent and the reviewer a shared map of the a
 | **Astro** | HTML generation, page structure, and server-side rendering. |
 | **Jails** | Modular interface behavior and lifecycle. |
 | **Tailwind** | UI composition with reusable utility classes. |
-| **Jails.ai skills** | Workflow, architectural conventions, and verification across those pieces. |
+| **Jails.ai** | Workflow, architectural conventions, and verification across those pieces. |
 
-Use the [upstream skill catalog](standards/upstream-skills.md) to resolve the architecture specification and Jails conventions. The [screen implementation review](standards/ui-clean-architecture.md) records how Jails.ai skills verify the implemented boundaries before delivery.
+Use the [upstream skill catalog](standards/upstream-skills.md) to resolve the architecture specification and Jails conventions. The [screen implementation review](standards/ui-clean-architecture.md) records how Jails.ai verifies the implemented boundaries before delivery.
 
 ## Shared implementation conventions
 
@@ -202,7 +204,7 @@ The [upstream catalog](standards/upstream-skills.md) designates Javiani/agent-sk
 
 Install from your target workspace using the commands above and select GitHub Copilot. Workspace skills are discovered in `.github/skills/`; this repository distributes their source from `skills/`.
 
-Open the workspace where the skills were installed and enter `/jails-ai-setup` in Copilot Chat. If it is missing:
+Open the workspace where Jails.ai was installed and enter `/jails-ai` in Copilot Chat. If it is missing:
 
 1. Confirm installation completed in that workspace.
 2. Run **Developer: Reload Window**.
@@ -215,22 +217,19 @@ See the [official VS Code documentation](https://code.visualstudio.com/docs/agen
 
 ```text
 standards/                         # Canonical shared standards and upstream catalog
-scripts/sync_standards.py           # Bundles standards into each skill
+scripts/sync_standards.py           # Bundles standards into the skill
 skills/
-├── jails-ai-setup/
-├── jails-ai-spec/
-├── jails-ai-mock/
-├── jails-ai-performance/
-└── jails-ai-extension/
+└── jails-ai/
+    ├── SKILL.md                   # Workflow selection and execution
+    ├── agents/openai.yaml         # OpenAI client metadata
+    └── references/                # Workflows, detailed guides, and bundled standards
 ```
 
-Each skill contains a `SKILL.md`, optional OpenAI client metadata in `agents/openai.yaml`, and self-contained references. Detailed references are loaded on demand. The `jails-ai-` folder name and skill `name` stay consistent and use kebab-case.
-
-The repository-level [AGENTS.md](AGENTS.md) governs authoring here. Installed skills receive shared rules and the on-demand upstream fetch procedure through bundled references.
+The repository-level [AGENTS.md](AGENTS.md) governs authoring here. The installed skill includes shared rules and the on-demand upstream fetch procedure in its references.
 
 ## Contributing
 
-Write instructions, documentation, metadata, and examples in English. Keep shared rules in `standards/` and workflow-specific guidance in the corresponding skill. Skills that create or modify UI must link to their bundled standards and load them before implementation.
+Write instructions, documentation, metadata, and examples in English. Keep shared rules in `standards/` and workflow-specific guidance in the skill’s references. Update the workflow index in `SKILL.md` when adding or changing a workflow.
 
 After changing shared standards or adding skills, synchronize the bundled copies:
 

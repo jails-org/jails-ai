@@ -1,10 +1,10 @@
 # Page implementation workflow
 
-Use this workflow within `jails-ai-spec` whenever creating or modifying a screen. Record requirements in the owning domain folder under the application-root `specification/`, with general/shared information in `specification/readme.md` and verify both visual and functional acceptance criteria.
+Use this workflow within the specification workflow whenever creating or modifying a screen. Record requirements in the owning domain folder under the application-root `specification/`, with general/shared information in `specification/readme.md` and verify both visual and functional acceptance criteria.
 
 ## Inspect the application and starter examples
 
-Follow [the application discovery and setup workflow](../SKILL.md#locate-the-application-and-understand-the-scope) to establish the application root. Read local instructions, package scripts, installed versions, routes, layouts, components, aliases, and styles from that application.
+Follow [the application discovery and setup workflow](specification.md#locate-the-application-and-understand-the-scope) to establish the application root. Read local instructions, package scripts, installed versions, routes, layouts, components, aliases, and styles from that application.
 
 Before implementing, read the examples already present in the scaffold created from [jails-org/Starter-Kit](https://github.com/jails-org/Starter-Kit). In the reviewed starter, useful examples include:
 

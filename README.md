@@ -29,31 +29,25 @@ The application foundation comes from [jails-org/Starter-Kit](https://github.com
 
 You need Git, Node.js with `npx`, and a coding agent that supports Agent Skills. The generated application's package manager and runtime requirements come from the fetched Starter-Kit.
 
-### 1. Clone the skills repository
-
-```bash
-git clone https://github.com/jails-org/jails-ai.git
-```
-
-### 2. Install into your target workspace
+### 1. Install into your target workspace
 
 From the project or workspace where you want the skill available, run:
 
 ```bash
-npx skills add /absolute/path/to/jails-ai --skill jails-ai
+npx skills add jails-org/jails-ai --skill jails-ai
 ```
 
-Replace `/absolute/path/to/jails-ai` with the absolute path to your clone and select your coding agent. The agent fetches the required guidance from Javiani/agent-skills on demand. Installing those upstream skills separately is unnecessary. See the [upstream catalog](standards/upstream-skills.md#load-upstream-guidance-on-demand) for the fetch procedure.
+Select your coding agent when prompted. No pre-existing clones are required. The agent fetches Javiani/agent-skills guidance and Starter-Kit files from GitHub as needed, using temporary directories outside your project for any checkouts. See the [upstream catalog](standards/upstream-skills.md#load-upstream-guidance-on-demand) for the fetch procedure.
 
-To inspect the local catalog before installation:
+To inspect the remote catalog before installation:
 
 ```bash
-npx skills add /absolute/path/to/jails-ai --list
+npx skills add jails-org/jails-ai --list
 ```
 
 Run the installation from each target workspace where you need Jails.ai. If you previously installed the standalone workflows, remove those old installations from your agent’s skill locations before installing this version.
 
-### 3. Start with Jails.ai
+### 2. Start with Jails.ai
 
 In agents supporting dollar mentions:
 

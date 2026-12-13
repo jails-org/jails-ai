@@ -72,12 +72,27 @@ and its event-to-template example.
 ## Connect internal modules in the controller
 
 Use the [capability boundaries](ui-clean-architecture.md#organize-interactive-behavior-by-capability)
-to decide which operations belong in internal modules. In the Jails controller,
-declare only required values and instance references above `main`. In the
-`main` callback, register events first, initialize and connect modules, and
-register cleanup. Keep named callbacks and arrow-function helpers below
-`main`. When initialization needs local declarations or branching, call a
-named helper from `main`.
+to decide which operations belong in internal modules. Apply these project
+conventions when creating or refactoring controllers that use `main`:
+
+- Register events in `main` by passing references to named handlers. Define
+  those handlers below the `main` call in the same component body.
+- Keep multiline function definitions below `main`. This project allows an
+  auxiliary function above `main` when its entire definition fits legibly on
+  one physical line.
+- Create dependencies once per component instance with `const` before `main`
+  when their creation is safe before mounting. If a dependency requires a
+  one-line helper at creation time, define the helper above `main` and pass
+  its reference to the factory. Reserve `let` for values that change during
+  the component lifecycle. Avoid a `let` above `main` whose sole assignment
+  is inside `main`.
+- Keep mount-dependent work in `main`, including event registration and store
+  subscriptions. Call a named helper from `main` when that work needs local
+  declarations or branching. When a subscription returns a cleanup function,
+  pass it directly to `unmount` if the API supports it.
+- Preserve event behavior and the order of initialization and cleanup when
+  refactoring. Move dependency creation before `main` only when doing so
+  preserves the order of observable operations.
 
 ### Example: rehearsal controls
 
@@ -131,15 +146,16 @@ import { createCue } from './rehearsal-cue'
 
 export default function rehearsalControls({ main, on, state, unmount }) {
 
-  let stopwatch
-  let cue
+  const setMessage = (message) => state.set({ message })
+  const showElapsed = (seconds) => setMessage(`Elapsed: ${seconds} s`)
+  const showCueReady = () => setMessage('Cue ready')
+  const stopwatch = createStopwatch(showElapsed)
+  const cue = createCue(showCueReady)
 
   main(() => {
     on('click', '[data-stopwatch]', startStopwatch)
     on('click', '[data-cue]', startCue)
     on('click', '[data-close]', closeControls)
-    stopwatch = createStopwatch(showElapsed)
-    cue = createCue(showCueReady)
     unmount(stopOperations)
   })
 
@@ -152,15 +168,7 @@ export default function rehearsalControls({ main, on, state, unmount }) {
   const startCue = () => {
     stopwatch.cancel()
     cue.start()
-    state.set({ message: 'Cue in three seconds' })
-  }
-
-  const showElapsed = (seconds) => {
-    state.set({ message: `Elapsed: ${seconds} s` })
-  }
-
-  const showCueReady = () => {
-    state.set({ message: 'Cue ready' })
+    setMessage('Cue in three seconds')
   }
 
   const closeControls = () => {

@@ -13,7 +13,7 @@ Before implementing, read the examples already present in the scaffold created f
 - `src/shared/main.ts` and the layout: shared startup and genuinely shared components. Do not centralize domain-specific registrations there.
 - The component's `test.unit.ts` and `test.integration.ts`: existing testing conventions.
 
-These are navigation hints, not mandatory filenames for every project. Inspect their actual contents and neighboring implementations. If examples were moved or removed, locate equivalent project examples; consult the upstream starter when necessary and disclose that fallback. Do not pretend the starter demonstrates stdlib modules absent from its examples.
+These are navigation hints, not mandatory filenames for every project. Inspect their actual contents and neighboring implementations. If examples were moved or removed, locate equivalent project examples. If the needed example is absent, fetch it from Starter-Kit using the [remote resolution procedure](standards/upstream-skills.md#load-upstream-guidance-on-demand) and record the commit used. Do not pretend the starter demonstrates stdlib modules absent from its examples.
 
 Reuse the scaffold's composition, event, and lifecycle patterns where
 compatible with current contracts. Follow the shared

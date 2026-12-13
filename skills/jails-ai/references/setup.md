@@ -32,7 +32,15 @@ Check the chosen destination for [project extensions](standards/project-extensio
 
 Use [jails-org/Starter-Kit](https://github.com/jails-org/Starter-Kit) as the application source. Do not substitute a generic framework generator or recreate the template manually.
 
-1. Obtain a fresh copy of the starter in a temporary directory, for example with `git clone --depth 1 https://github.com/jails-org/Starter-Kit.git <temporary-directory>`. Record its commit with `git rev-parse HEAD` before copying. If the source cannot be fetched, report the blocker rather than generating a replacement.
+1. Fetch the Starter-Kit using the [remote resolution procedure](standards/upstream-skills.md#load-upstream-guidance-on-demand). Record the commit before copying.
+
+   ```bash
+   jails_starter_dir="$(mktemp -d -t jails-starter)" &&
+     git clone --quiet --depth 1 https://github.com/jails-org/Starter-Kit.git "$jails_starter_dir" &&
+     git -C "$jails_starter_dir" rev-parse HEAD
+   ```
+
+   If Git access fails, use the source archive fallback and record its commit. If both routes fail, report the blocker.
 2. Inspect its README, package manifest, lockfile, and configuration. The reviewed starter includes Astro, TypeScript, Jails, jails.stdlib, Tailwind, Vitest, and Playwright. Preserve the fetched starter's stack, dependency versions, source structure, and configuration unless the user requests a change.
 3. Create the chosen destination if needed, then copy the starter contents, including dotfiles, while excluding the clone's `.git` directory. Do not import upstream Git history or modify an existing destination repository's `.git`. Do not initialize a new Git repository unless requested.
 4. Use the starter's package manager and lockfile. The reviewed starter provides `yarn.lock`; prefer Yarn unless the fetched starter or the user specifies otherwise. Install dependencies in the destination without upgrading them as part of setup.

@@ -12,21 +12,21 @@ Use [Javiani/agent-skills](https://github.com/Javiani/agent-skills) as the sole 
 
 ## Load upstream guidance on demand
 
-When a workflow requires upstream guidance, fetch it as part of the task. A workspace with only the Jails.ai skills installed is sufficient. Read upstream skill files directly as task references and keep any checkout in a temporary directory outside the destination project.
+Fetch required references from their remote repositories as part of the task. A workspace with only Jails.ai installed is sufficient. Never ask the developer to provide a local clone, install upstream skills, or prepare a sibling repository.
 
-For a shell with Git and access to GitHub, use:
+For a few files, read them directly through repository-host access at a resolved commit. If direct access is unavailable or you need a complete source tree, create a shallow clone in a fresh temporary directory outside the destination project. For Javiani/agent-skills, use:
 
 ```bash
-jails_upstream_dir="$(mktemp -d)" &&
+jails_upstream_dir="$(mktemp -d -t jails-upstream)" &&
   git clone --quiet --depth 1 https://github.com/Javiani/agent-skills.git "$jails_upstream_dir" &&
   git -C "$jails_upstream_dir" rev-parse HEAD
 ```
 
-With repository-host access, resolve the default-branch commit and read the files directly at that commit. Use this route if Git or a temporary checkout is unavailable. Honor an explicit revision requested by the developer.
+Resolve the default-branch commit unless the developer requests a specific revision. When a complete tree is needed and Git access fails, try downloading a source archive for the resolved commit and extract it in a temporary directory. Remove only the temporary directories you created once their contents are no longer needed.
 
 Read the required `skills/<name>/SKILL.md` entrypoints and their task-relevant references from the same revision. Reuse the resolved revision throughout the task and record it with the references read in the handoff.
 
-If neither fetch route succeeds, use an accessible local copy as a fallback, disclose that freshness could not be verified, and identify its revision when possible. If required guidance is unavailable, report the specific access blocker and continue any independent work. A separate skill installation is unnecessary.
+If remote access fails, an already accessible local copy can serve as an optional fallback for reference reading. Disclose that freshness could not be verified and identify its revision when possible. If required files are unavailable, report the specific access blocker and continue any independent work.
 
 Check the application's manifest, lockfile, and installed package exports and types for compatibility before applying upstream examples. If the guidance describes an API unavailable in the installed version, report the mismatch. Preserve the application's dependency versions unless an upgrade is requested.
 

@@ -13,7 +13,7 @@ Read the target project's Icon component and existing SVG assets before implemen
 - Props: `name`, `color`, and `class`.
 - Loading: a raw SVG import from `public/icons/${name}.svg?raw`, rendered inside a span.
 
-Use the actual implementation as the API source of truth if the project has evolved. If the component is absent, create it following the base repository's implementation and location rather than introducing a competing icon system. Preserve the existing shared component when it is present.
+Use the actual implementation as the API source of truth if the project has evolved. If the component is absent, fetch its source from Starter-Kit using the [remote resolution procedure](upstream-skills.md#load-upstream-guidance-on-demand). Follow that implementation and location and record the commit used. Preserve the existing shared component when it is present.
 
 For the reviewed contract, an SVG stored at `public/icons/search.svg` is rendered as follows, using the project's configured import alias:
 

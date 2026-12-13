@@ -34,6 +34,8 @@ When considering `jails.stdlib/cancelable`, read its module reference at the rev
 
 Use `ui-clean-arch` for application organization, `jails` for component behavior, and `jails-stdlib` for module contracts. Check examples against installed package versions. If required guidance is inaccessible, follow the catalog's resolution procedure rather than inventing APIs.
 
+Read [Jails store conventions](standards/jails-store.md) for shared or persisted state. For component migrations, follow the [rendering migration and browser checks](standards/jails-rendering.md#migrate-and-verify-existing-components).
+
 ## Shared SVG and icon convention
 
 Read and apply [the shared SVG and icon standard](standards/icons.md) before creating or modifying UI. Inspect and reuse `src/shared/components/icon/index.astro` and `public/icons/` from the scaffold, or recreate the component using the base repository's pattern if absent. Render SVGs through that component. When adapting existing HTML, extract embedded SVGs into the corresponding asset files and replace them with Icon usages. Verify asset resolution and rendered appearance before delivery.

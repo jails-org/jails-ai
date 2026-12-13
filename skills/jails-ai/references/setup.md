@@ -6,6 +6,8 @@ Prepare an executable foundation with UI Clean Architecture, Jails for interface
 
 Before creating or modifying interface styles, read and apply [the shared Tailwind standard](standards/tailwind.md). Include the shared Tailwind and SVG/icon conventions in the generated application's architecture or styling documentation.
 
+For shared state, apply [Jails store conventions](standards/jails-store.md) and verify the installed Store contract.
+
 When creating or modifying Jails UI, read and apply [the Jails component and rendering standard](standards/jails-rendering.md).
 
 ## Shared SVG and icon convention

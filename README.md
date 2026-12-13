@@ -69,7 +69,7 @@ In GitHub Copilot Chat:
 
 These are **agent chat instructions**, not shell commands. Invocation syntax and autocomplete depend on the client.
 
-The skill offers actions based on the current project and its workflow references. Use radio buttons for a single choice and checkboxes to combine compatible actions when supported by the client. The router asks for text only when it needs a value such as a destination path. If you already know what you want, add it to the invocation, for example `$jails-ai Create the application foundation in ./my-app.`
+Every explicit invocation opens the contextual menu before running a workflow. Add task details to prioritize matching actions, for example `$jails-ai Create the application foundation in ./my-app.` Use radio buttons for a single choice and checkboxes to combine compatible actions when supported by the client. Enter text only when the skill needs a value such as a destination path.
 
 The setup workflow fetches the Starter-Kit, installs its dependencies, and verifies the application. Use the generated application's README for its exact development and verification commands.
 

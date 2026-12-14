@@ -166,6 +166,10 @@ export const view = ({ items }) => ({
 </item-form>
 ```
 
+This example assumes developer approval to hide the dynamic feedback and results
+until Jails starts. Before adding a native `<template>`, follow the
+[initial rendering guidance](jails-rendering.md#prevent-initially-closed-ui-from-flashing).
+
 In Astro markup, use an Astro string expression for Jails curly-brace
 interpolation so Astro emits it literally. The `error` above comes from fixed
 application copy. Escape it at the presentation boundary if it later accepts

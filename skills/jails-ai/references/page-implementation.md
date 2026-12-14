@@ -42,7 +42,7 @@ Read and apply [the shared SVG and icon standard](standards/icons.md) before cre
 
 ## Map the architecture before writing markup
 
-Read and apply [the shared UI Clean Architecture acceptance criteria](standards/ui-clean-architecture.md). Reading the upstream `ui-clean-arch` skill and its architecture specification is a prerequisite to implementing the page; do not proceed with page code if those required sources are unavailable.
+Read and apply [the shared UI Clean Architecture acceptance criteria](standards/ui-clean-architecture.md), including [static MPA routing and fragment parameters](standards/ui-clean-architecture.md#deliver-a-static-multi-page-application). Reading the upstream `ui-clean-arch` skill and its architecture specification is a prerequisite to implementing the page; do not proceed with page code if those required sources are unavailable.
 
 Before implementation, record a concise section-to-file map: the screen domain, each meaningful structural section, its component entrypoint, and the responsibilities requiring Store, Services, or Entities. Derive sections from context and purpose, not just visual containers. Resolve this decomposition from the inputs without asking the user to design the architecture.
 
@@ -62,4 +62,8 @@ For screenshots or layout images, read [the visual reproduction workflow](visual
 4. Keep purely local state in its component. For cross-component propagation or persistence, use the screen Store and architecture contracts. Keep external integrations in Services and data adaptation in Entities. Do not create empty layers merely to mirror a folder diagram. Apply the upstream rules for co-located TypeScript types.
 5. Prefer suitable stdlib modules for the required behavior after reading their contracts. Import public subpaths, bridge Store subscriptions to component state explicitly, and release subscriptions, timers, and external resources on unmount. Do not add modules or infrastructure without a requirement.
 6. Use existing integration contracts. If real data is unavailable, identify the missing contract; use an explicitly disclosed fixture only when suitable for the requested preview. Do not fabricate a working backend, authentication, persistence, or submission success.
+
+## Verify static delivery
+
+Run the [static delivery browser checks](standards/ui-clean-architecture.md#verify-static-delivery-in-the-browser) and [initial rendering checks](standards/jails-rendering.md#prevent-initially-closed-ui-from-flashing) alongside the screen's visual and functional acceptance checks. Report the routes and flows exercised and any verification limits.
 

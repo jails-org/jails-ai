@@ -4,6 +4,28 @@
 
 Resolve `ui-clean-arch` and read its architecture specification through [the upstream catalog](upstream-skills.md). Use the upstream skill for architectural contracts and source-level verification.
 
+## Deliver a static multi-page application
+
+Use Astro to generate one HTML document per screen for static hosting. Keep route entrypoints in `src/pages/` and screen composition in `src/domain/`. Create domains for the screens the product actually has. Each route delegates to its domain and loads the code that screen needs. Put components and logic used across domains in `src/shared/`.
+
+Navigate between screens with HTML links (`<a href="…">`). Use Jails in the browser to populate dynamic data and handle interactions within the current document. Avoid SPA routers, `pushState` for screen navigation, and `fetch` or AJAX requests for HTML documents or fragments. Data requests can run as needed within each screen.
+
+### Read screen parameters from the URL fragment
+
+Use the path to select the static document and the fragment to carry parameters interpreted by the browser. In `/detalhe/#/abc`, `/detalhe/` selects the document and `abc` identifies the record to display.
+
+Define the fragment parameters each screen accepts. Encode each value when building links, then decode and validate it on read. Handle missing values, invalid values (including malformed encoding), and records that do not exist.
+
+Read the fragment on initial mount and observe `hashchange` for changes within the document. Load data from the appropriate source, such as local storage or an API, and pass the result into Jails component state. On a fragment change, update only that screen's data and state. Prevent superseded responses from replacing the current record. Remove the listener and release any pending work on unmount.
+
+### Verify static delivery in the browser
+
+- Serve the built output on a static server. Open each affected route directly, including links with supported fragments, and inspect the HTML response for that screen's structure.
+- Disable or delay JavaScript to inspect the first render. Enable it and verify data, interactions, missing or invalid parameters, unknown records, and fragment changes within the same document where applicable.
+- Use the Network panel to confirm that links between screens request HTML documents. Data requests can occur independently as needed by the screen.
+
+## Verify structural boundaries
+
 Before writing markup, record a short map of the screen's meaningful sections, their responsibilities, and their owning component files. In a Starter-Kit application, use Astro entrypoints and follow [the Jails rendering standard](jails-rendering.md) for colocated behavior. Update the map if the design changes.
 
 Before delivery, reconcile the map with the actual source. Check that each mapped section lives in its owning component and that the domain index imports and renders it. Inspect the route and domain index for misplaced section implementations. Correct violations in the affected screen and report the structural component files and the applicable Store, Service, and Entity responsibilities. Verify these boundaries in source even when the build and visual checks pass.

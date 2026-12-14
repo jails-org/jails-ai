@@ -10,6 +10,8 @@ For shared state, apply [Jails store conventions](standards/jails-store.md) and 
 
 When creating or modifying Jails UI, read and apply [the Jails component and rendering standard](standards/jails-rendering.md).
 
+Use [the static MPA architecture](standards/ui-clean-architecture.md#deliver-a-static-multi-page-application) for Astro routes, domain composition, and browser-owned data. Apply its browser checks to the scaffolded routes before delivery when browser access is available.
+
 ## Shared SVG and icon convention
 
 Read and apply [the shared SVG and icon standard](standards/icons.md) before creating or modifying UI. Inspect and reuse `src/shared/components/icon/index.astro` and `public/icons/` from the scaffold, or recreate the component using the base repository's pattern if absent. Render SVGs through that component. When adapting existing HTML, extract embedded SVGs into the corresponding asset files and replace them with Icon usages. Verify asset resolution and rendered appearance before delivery.

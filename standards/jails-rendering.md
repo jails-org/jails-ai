@@ -38,6 +38,10 @@ useful confirmation.
 
 ## Render application state through the Template System
 
+Place the structure Astro can deliver in the initial HTML, including navigation,
+headings, labels, and controls. Write markup directly in the component by
+default. Attribute bindings alone do not require a native `<template>`.
+
 Declare the component's presentation in its Astro/HTML markup or supported
 Jails template. Use the installed version's bindings for lists, conditions,
 text, classes, and attributes. For Jails 6.10.0 these include `html-for`,
@@ -97,6 +101,7 @@ conventions when creating or refactoring controllers that use `main`:
 ### Example: rehearsal controls
 
 The rehearsal screen composes a controls section alongside its other sections.
+In this example, the developer approved a native `<template>` for the conditional controls region.
 The controls share one Jails host, controller, and template. Place these four
 files together in the owning `components/rehearsal-controls/` directory.
 Both modules report results through named callbacks. Starting a mode replaces
@@ -225,7 +230,7 @@ dispatches it as data and renders the outcome from the store subscription.
 
 In server-rendered or static HTML, Jails directives such as `html-if` and `html-class` are not applied by the browser before Jails initializes. A modal, backdrop, or empty styled notice can therefore appear briefly even when its initial Jails state is closed or empty.
 
-Apply the upstream rendering guidance for native `<template>` content. Keep the registered host in the initial HTML and put the initially hidden visual content inside its template. Apply conditional visibility to the rendered content.
+Inspect the first render before Jails starts. If a region can flash or show incorrect information, such as a closed modal or a premature error, describe the observed problem to the developer and ask whether they want to hide that region with a native `<template>`. With approval, wrap only the affected region. Keep the registered host in the initial HTML and apply conditional visibility to the rendered content.
 
 For example, with a registered `app-modal` whose model starts with `open: false`:
 
@@ -243,7 +248,7 @@ For example, with a registered `app-modal` whose model starts with `open: false`
 
 The classes are illustrative: use the application's existing styles and ensure the closed state actually hides the overlay. Keep the backdrop, dialog, and any visible styling inside the template; an overlay on the component host can still flash. If backdrop dismissal previously compared the click target with the host, update it to compare with the rendered overlay instead. Preserve opening, closing, focus handling, keyboard behavior, and cleanup.
 
-The same approach applies to conditionally displayed styled notices: put the element carrying `html-if` inside the component's template rather than relying on `html-if` alone to hide server-rendered markup.
+For an approved template around a conditional notice, place the notice and its `html-if` inside the template.
 
 Verify the initial HTML with JavaScript disabled or delayed: the overlay, dialog, and conditionally hidden notices must not appear. Then enable JavaScript and test the initial closed state and the relevant open, close, backdrop, keyboard, and focus interactions. Check the installed Jails version and component patterns before applying this approach.
 
